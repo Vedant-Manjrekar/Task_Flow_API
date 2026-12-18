@@ -71,10 +71,6 @@ function createTask(data) {
     throw createHttpError(400, 'Request body must be a JSON object');
   }
 
-  if (typeof data.title !== 'string' || data.title.trim().length === 0) {
-    throw createHttpError(400, 'Title is required and must be a non-empty string');
-  }
-
   if (data.description !== undefined && typeof data.description !== 'string') {
     throw createHttpError(400, 'Description must be a string');
   }
@@ -85,7 +81,7 @@ function createTask(data) {
 
   const newTask = {
     id: nextId++,
-    title: data.title.trim(),
+    title: typeof data.title === 'string' ? data.title.trim() : '',
     description: data.description !== undefined ? data.description : '',
     completed: data.completed !== undefined ? data.completed : false,
   };
