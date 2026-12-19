@@ -136,9 +136,14 @@ function updateTask(rawId, data) {
     throw createHttpError(400, 'Completed must be a boolean');
   }
 
-  Object.assign(task, data);
   if (hasTitle) {
     task.title = data.title.trim();
+  }
+  if (hasDescription) {
+    task.description = data.description;
+  }
+  if (hasCompleted) {
+    task.completed = data.completed;
   }
 
   return { ...task };
