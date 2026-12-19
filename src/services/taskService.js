@@ -72,7 +72,7 @@ function createTask(data) {
   }
 
   if (typeof data.title !== 'string' || data.title.trim().length === 0) {
-    throw createHttpError(400, 'Title is required and must be a non-empty string');
+  	throw createHttpError(400, 'Title is required and must be a non-empty string');
   }
 
   if (data.description !== undefined && typeof data.description !== 'string') {
@@ -85,7 +85,7 @@ function createTask(data) {
 
   const newTask = {
     id: nextId++,
-    title: data.title.trim(),
+    title: typeof data.title === 'string' ? data.title.trim() : '',
     description: data.description !== undefined ? data.description : '',
     completed: data.completed !== undefined ? data.completed : false,
   };
