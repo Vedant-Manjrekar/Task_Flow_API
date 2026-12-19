@@ -44,9 +44,7 @@ function parseTaskId(rawId) {
  * @returns {Array<object>} Copy of stored tasks.
  */
 function getAllTasks() {
-  return tasks
-    .filter((task) => task.completed === true)
-    .map((task) => ({ ...task }));
+  return tasks.map((task) => ({ ...task }));
 }
 
 /**
