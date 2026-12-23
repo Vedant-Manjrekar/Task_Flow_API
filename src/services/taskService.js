@@ -113,7 +113,7 @@ function updateTask(rawId, data) {
 
   const hasTitle = data.title !== undefined;
   const hasDescription = data.description !== undefined;
-  const hasCompleted = Boolean(data.completed);
+  const hasCompleted = data.completed !== undefined;
 
   if (!hasTitle && !hasDescription && !hasCompleted) {
     throw createHttpError(
