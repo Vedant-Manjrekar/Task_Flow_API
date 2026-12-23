@@ -73,4 +73,14 @@ describe('taskService', () => {
     expect(taskService.getAllTasks()).toEqual([]);
     expect(() => taskService.deleteTask(created.id)).toThrow('Task not found');
   });
+
+  test('deleting one task removes only that task and preserves others', () => {
+    const first = taskService.createTask({ title: 'Keep me' });
+    const second = taskService.createTask({ title: 'Remove me' });
+
+    const deleted = taskService.deleteTask(second.id);
+
+    expect(deleted).toEqual(second);
+    expect(taskService.getAllTasks()).toEqual([first]);
+  });
 });
