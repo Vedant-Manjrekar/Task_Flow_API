@@ -161,7 +161,7 @@ function deleteTask(rawId) {
     throw createHttpError(404, 'Task not found');
   }
 
-  const [deletedTask] = tasks.slice(index, index + 1);
+  const [deletedTask] = tasks.splice(index, 1);
   return { ...deletedTask };
 }
 
