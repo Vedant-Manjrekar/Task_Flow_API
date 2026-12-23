@@ -205,4 +205,13 @@ describe('TaskFlow API', () => {
       expect(response.body).toEqual({ error: 'Invalid JSON payload' });
     });
   });
+
+  describe('Security headers', () => {
+    test('does not expose X-Powered-By header', async () => {
+      const response = await request(app).get('/tasks');
+
+      expect(response.status).toBe(200);
+      expect(response.headers['x-powered-by']).toBeUndefined();
+    });
+  });
 });
