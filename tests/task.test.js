@@ -128,6 +128,24 @@ describe('TaskFlow API', () => {
       });
     });
 
+    test('marks a completed task as incomplete', async () => {
+      const createRes = await request(app)
+        .post('/tasks')
+        .send({ title: 'Ship release', completed: true });
+
+      const response = await request(app)
+        .put(`/tasks/${createRes.body.id}`)
+        .send({ completed: false });
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual({
+        id: createRes.body.id,
+        title: 'Ship release',
+        description: '',
+        completed: false,
+      });
+    });
+
     test('returns 404 when updating a nonexistent task', async () => {
       const response = await request(app)
         .put('/tasks/999')

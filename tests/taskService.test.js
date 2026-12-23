@@ -65,6 +65,22 @@ describe('taskService', () => {
     });
   });
 
+  test('marks a completed task as incomplete via updateTask', () => {
+    const created = taskService.createTask({
+      title: 'Finished feature',
+      completed: true,
+    });
+
+    const updated = taskService.updateTask(created.id, { completed: false });
+
+    expect(updated).toEqual({
+      id: created.id,
+      title: 'Finished feature',
+      description: '',
+      completed: false,
+    });
+  });
+
   test('deletes a task by ID and throws 404 if already deleted', () => {
     const created = taskService.createTask({ title: 'To delete' });
     const deleted = taskService.deleteTask(created.id);
