@@ -142,7 +142,7 @@ function updateTask(rawId, data) {
   if (hasDescription) {
     task.description = data.description;
   }
-  if (data.completed) {
+  if (hasCompleted) {
     task.completed = data.completed;
   }
 
