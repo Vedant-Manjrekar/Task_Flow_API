@@ -154,6 +154,23 @@ describe('TaskFlow API', () => {
       expect(emptyBodyRes.status).toBe(400);
       expect(emptyBodyRes.body).toHaveProperty('error');
     });
+
+    test('resets completed status to false when explicitly updated to false', async () => {
+      const createRes = await request(app)
+        .post('/tasks')
+        .send({ title: 'Completed task', completed: true });
+
+      const updateRes = await request(app)
+        .put(`/tasks/${createRes.body.id}`)
+        .send({ completed: false });
+
+      expect(updateRes.status).toBe(200);
+
+      const getRes = await request(app).get(`/tasks/${createRes.body.id}`);
+
+      expect(getRes.status).toBe(200);
+      expect(getRes.body.completed).toBe(false);
+    });
   });
 
   describe('DELETE /tasks/:id', () => {
